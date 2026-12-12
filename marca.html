@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de marca | Félix Bonfim</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-full.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo-full.woff2) format("woff2");font-weight:300 800;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(assets/fonts/sourceserif4-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  --carvao:#141414;--grafite:#1F1F1F;--linha-esc:#333333;--papel:#F1F1EF;--nevoa:#E4E4E1;--linha:#C4C4C0;
+  --cinza:#5C5C5C;--cinza-esc:#A3A3A3;--claro:#EDEDEB;--reagente:#E8B10A;
+  --sans:"Archivo",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;--g:clamp(20px,4vw,56px)
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--carvao);font:400 1.0625rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+.px{image-rendering:pixelated}
+.wrap{padding:0 var(--g)}
+section{padding:clamp(72px,9vw,128px) 0;border-top:1px solid var(--linha)}
+section.esc{background:var(--carvao);color:var(--claro);border-top:0}
+section.nev{background:var(--nevoa)}
+.head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:32px;margin-bottom:clamp(40px,6vw,72px)}
+.label{font-size:.88rem;color:var(--cinza)}
+.esc .label{color:var(--cinza-esc)}
+h2{font-weight:500;font-size:clamp(2rem,4.4vw,4.2rem);line-height:.95;letter-spacing:-.035em}
+.lede{margin-top:20px;max-width:36em;color:var(--cinza);font-size:1.05rem}
+.esc .lede{color:#CFCFCC}
+h3{font-weight:500;font-size:1.15rem;letter-spacing:-.01em;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.grid{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid>div{border-top:1px solid var(--linha);padding:18px 0 28px}
+.esc .grid>div{border-color:var(--linha-esc)}
+.grid p{color:var(--cinza);font-size:.98rem}
+.esc .grid p{color:#CFCFCC}
+ul.clean{padding:0;margin:0;list-style:none}
+ul.clean li{padding:12px 0;border-top:1px solid var(--linha);font-size:.98rem}
+.esc ul.clean li{border-color:var(--linha-esc)}
+.do li::before{content:"Sim";display:inline-block;width:3.2em;font-weight:600;font-size:.82rem}
+.dont li::before{content:"Não";display:inline-block;width:3.2em;font-weight:600;font-size:.82rem}
+.dont li::before{text-decoration:line-through;text-decoration-color:var(--reagente);text-decoration-thickness:2px}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th,td{text-align:left;padding:13px 16px 13px 0;border-top:1px solid var(--linha);vertical-align:top}
+th{font-weight:500;font-size:.85rem;color:var(--cinza)}
+.esc th,.esc td{border-color:var(--linha-esc)}
+.esc th{color:var(--cinza-esc)}
+
+/* Capa */
+.cover{background:var(--carvao);color:var(--claro);padding:40px var(--g) 0;min-height:88vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cover img{width:150px}
+.cover h1{font-weight:500;font-size:clamp(3rem,8vw,8rem);line-height:.9;letter-spacing:-.045em;margin-top:clamp(64px,12vh,140px)}
+.cover h1 span{color:var(--cinza-esc)}
+.cover p{max-width:34em;color:#CFCFCC;margin-top:24px}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:40px;padding:16px 0;border-top:1px solid var(--linha-esc);font-size:.85rem;color:var(--cinza-esc)}
+.cover .giant{font-weight:800;font-stretch:125%;font-size:clamp(4rem,17vw,17rem);line-height:.74;letter-spacing:-.03em;color:#262626;white-space:nowrap;margin:24px 0 -.12em}
+.toc{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.9rem;margin-top:20px}
+.toc a{color:var(--claro);text-decoration:none;border-bottom:1px solid var(--linha-esc)}
+.toc a:hover{border-color:var(--reagente)}
+
+.tagline{font-weight:500;font-size:clamp(2.2rem,5.4vw,5rem);line-height:.95;letter-spacing:-.04em}
+.tagline span{display:block;color:var(--cinza)}
+
+/* Duas vozes */
+.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--linha-esc)}
+.voice{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px;min-height:360px}
+.voice.p{background:#0D0D0D;color:var(--claro)}
+.voice.l{background-color:var(--papel);color:var(--carvao);background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(20,20,20,.06) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(20,20,20,.06) 23px 24px)}
+.voice .who{font-size:.82rem;color:var(--cinza-esc)}
+.voice.l .who{color:var(--cinza);border-bottom:1px solid var(--carvao);padding-bottom:10px}
+.voice.p .big{font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:clamp(3.4rem,7vw,6.4rem);line-height:.8}
+.voice.p .mid{font-weight:800;font-stretch:66%;text-transform:uppercase;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1}
+.voice.l .big{font-weight:500;font-size:clamp(3rem,6vw,5.4rem);line-height:.85;letter-spacing:-.045em}
+.voice.l .mid{font-size:1.05rem}
+.voice.l mark{background:var(--reagente);color:var(--carvao);padding:0 .25em}
+.voice .rule{margin-top:auto;font-size:.9rem;line-height:1.45;padding-top:16px;border-top:1px solid var(--linha-esc);color:#CFCFCC}
+.voice.l .rule{border-color:var(--linha);color:var(--cinza)}
+
+/* Lente estática */
+.lens-demo{position:relative;height:340px;margin-top:32px;background:#0D0D0D;overflow:hidden;border:1px solid var(--linha-esc)}
+.lens-demo .a,.lens-demo .b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(24px,5vw,64px);gap:24px}
+.lens-demo .a{color:var(--claro);font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:clamp(6rem,16vw,13rem);line-height:1}
+.lens-demo .b{background:var(--papel);color:var(--carvao);font-weight:500;font-size:clamp(6rem,16vw,13rem);letter-spacing:-.045em;line-height:1;clip-path:circle(120px at 50% 50%)}
+.lens-demo .ring{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border:1px solid var(--reagente);border-radius:50%}
+.lens-demo .ring::after{content:"laudo";position:absolute;left:50%;top:100%;transform:translate(-50%,8px);font-size:.75rem;color:var(--reagente)}
+
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tile{border:1px solid var(--linha);background:#fff;padding:28px;display:flex;flex-direction:column;gap:16px;justify-content:space-between;min-height:190px}
+.tile.dark{background:var(--carvao);border-color:var(--carvao);color:var(--claro)}
+.tile img{max-height:84px;width:auto;align-self:flex-start}
+.tile small{font-size:.82rem;opacity:.8}
+
+/* Cores */
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--linha)}
+.sw div{padding:110px 16px 16px;font-size:.84rem;line-height:1.45}
+.sw strong{display:block;font-weight:500;font-size:1rem}
+.prop{display:flex;height:20px;margin-top:20px;border:1px solid var(--linha)}
+.prop i{display:block}
+.prop-legend{display:flex;justify-content:space-between;font-size:.8rem;color:var(--cinza);margin-top:8px}
+
+/* Tipografia */
+.ts{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:32px;align-items:baseline;padding:28px 0;border-top:1px solid var(--carvao)}
+.ts .meta{font-size:.86rem;color:var(--cinza);line-height:1.5}
+.t-display{font-weight:500;font-size:clamp(2.6rem,5.6vw,5.4rem);line-height:.92;letter-spacing:-.04em}
+.t-promise{font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:clamp(2.6rem,5.6vw,5.4rem);line-height:.85}
+.t-index{font-weight:500;font-size:clamp(2rem,4.4vw,4.2rem);line-height:1;letter-spacing:-.035em;font-stretch:100%;transition:font-stretch .5s cubic-bezier(.2,.7,.1,1);cursor:default}
+.t-index:hover{font-stretch:125%}
+.t-body{font-size:1.06rem;max-width:34em}
+.t-quote{font:italic 400 clamp(1.5rem,2.6vw,2.2rem)/1.2 var(--serif);max-width:24em}
+.t-label{font-size:.88rem;color:var(--cinza)}
+.axis{display:flex;gap:4px;align-items:baseline;flex-wrap:wrap;margin-top:28px}
+.axis span{font-weight:700;font-size:clamp(2rem,4vw,3.4rem);line-height:1}
+
+/* Imagens */
+.imgs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:16px;align-items:end}
+.imgs figure{margin:0}
+.imgs figcaption{font-size:.82rem;color:var(--cinza-esc);margin-top:8px}
+.pill-demo{font-weight:500;font-size:clamp(1.6rem,3.4vw,3rem);line-height:1.1;letter-spacing:-.03em;margin-top:56px;max-width:20em}
+.pill{display:inline-block;vertical-align:-.14em;height:.98em;width:2.3em;border-radius:999px;overflow:hidden;background:var(--carvao)}
+.pill img{height:100%;width:100%;object-fit:cover}
+.pill.tube{background:var(--reagente);width:1.5em;display:inline-grid;place-items:center}
+.pill.tube svg{height:70%;width:auto}
+
+/* Movimento */
+.motion{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+.motion>div{border-top:1px solid var(--linha-esc);padding:18px 0 28px}
+.motion .demo{height:64px;margin-bottom:14px;display:flex;align-items:center}
+.motion p{color:#CFCFCC;font-size:.96rem}
+.strike{position:relative;font-weight:800;font-stretch:66%;text-transform:uppercase;font-size:1.7rem;color:#8F8F8F}
+.strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.1em;background:var(--reagente)}
+.chroma-mini{width:100%;height:64px}
+.chroma-mini path{fill:none;stroke:var(--claro);stroke-width:2}
+.inkline{font-weight:500;font-size:1.7rem;letter-spacing:-.02em;background:linear-gradient(90deg,var(--claro) 55%,#555 55%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Experiência */
+.cta-demo{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 20px;border-radius:999px;background:var(--reagente);color:var(--carvao);font:500 .95rem/1 var(--sans);text-decoration:none;border:1px solid var(--reagente)}
+.btn.ghost{background:transparent;color:var(--claro);border-color:var(--claro)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+
+@media (max-width:800px){
+  .head,.cols,.voices,.ts,.imgs{grid-template-columns:minmax(0,1fr)}
+  .sw{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .imgs figure{max-width:72%}
+  .lens-demo .b{clip-path:circle(90px at 50% 50%)}
+  .lens-demo .ring{width:180px;height:180px;margin:-90px 0 0 -90px}
+}
+@media (prefers-reduced-motion:reduce){.t-index{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <img src="assets/brand/logo-horizontal-negativo.svg" width="150" height="51" alt="Félix Bonfim">
+  <div>
+    <h1>Manual de marca<br><span>Sob a lente.</span></h1>
+    <p>Identidade visual, identidade verbal e experiência de marca de Félix Bonfim. Para quem cria site, redes sociais, vídeos, apresentações e materiais impressos.</p>
+    <nav class="toc" aria-label="Seções do manual">
+      <a href="#plataforma">Plataforma</a><a href="#conceito">Conceito</a><a href="#simbolo">Símbolo</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#imagens">Imagens</a><a href="#movimento">Movimento</a><a href="#composicao">Composição</a><a href="#verbal">Identidade verbal</a><a href="#experiencia">Experiência</a>
+    </nav>
+    <div class="meta"><span>Versão 2, dezembro de 2026</span><span>Uso interno</span><span>felixbonfim.com.br</span></div>
+  </div>
+  <p class="giant" aria-hidden="true">FELIX BONFIM</p>
+</header>
+
+<main>
+
+<section id="plataforma"><div class="wrap">
+  <div class="head">
+    <p class="label">01 · Plataforma de marca</p>
+    <div>
+      <p class="tagline">Rótulo é promessa.<span>Laudo é prova.</span></p>
+      <p class="lede">Félix é a régua do mercado de suplementos. A marca existe para provar, com laudo e com número, o que o resto do setor apenas promete. A assinatura acima é usada no site, em capas de vídeo, palestras e apresentações comerciais.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div><h3>Propósito</h3><p>Moralizar o mercado de suplementos no Brasil, protegendo o consumidor e quem trabalha sério.</p></div>
+    <div><h3>Promessa</h3><p>Mostrar como o mercado funciona de verdade, do custo da matéria-prima à margem na prateleira.</p></div>
+    <div><h3>Prova</h3><p>Laudos independentes desde 2012, coordenação do PAM na Abenutri, audiência no Senado, imprensa nacional.</p></div>
+    <div><h3>Personalidade</h3><p>Direto, técnico, corajoso e disciplinado. Um auditor com experiência de balcão.</p></div>
+  </div>
+</div></section>
+
+<section class="esc" id="conceito"><div class="wrap">
+  <div class="head">
+    <p class="label">02 · Conceito</p>
+    <div>
+      <h2>Sob a lente</h2>
+      <p class="lede">A identidade inteira nasce de um confronto: o que o rótulo grita contra o que o laudo mede. Por isso a marca tem duas vozes visuais que nunca se misturam. A voz da promessa é a do mercado e só aparece para ser contestada. A voz do laudo é a de Félix.</p>
+    </div>
+  </div>
+  <div class="voices">
+    <div class="voice p">
+      <p class="who">Voz da promessa · o mercado</p>
+      <p class="big">24G</p>
+      <p class="mid">Zero açúcar · 100% puro</p>
+      <p class="rule">Archivo condensada (largura 62%), peso 800, caixa alta, apertada. Fundo escuro. Usada só para citar o que o mercado afirma, nunca para falar em nome de Félix.</p>
+    </div>
+    <div class="voice l">
+      <p class="who">Voz do laudo · Félix Bonfim</p>
+      <p class="big">14,2g</p>
+      <p class="mid">medidos por dose. <mark>59% do declarado.</mark></p>
+      <p class="rule">Archivo normal, peso 500, caixa baixa. Fundo Papel com grade milimetrada. Calma, clínica, com número, método e fonte.</p>
+    </div>
+  </div>
+  <div class="lens-demo" aria-hidden="true">
+    <div class="a">24G</div>
+    <div class="b">14,2g</div>
+    <div class="ring"></div>
+  </div>
+  <p class="lede">A lente é o gesto da marca: um círculo com contorno em Reagente que revela o laudo por baixo do rótulo. No site ela segue o mouse; em vídeos, capas e carrosséis pode aparecer parada, sempre sobre o dado que muda de valor.</p>
+</div></section>
+
+<section id="simbolo"><div class="wrap">
+  <div class="head">
+    <p class="label">03 · Símbolo e assinatura</p>
+    <div>
+      <h2>O tubo, o F e as moléculas</h2>
+      <p class="lede">O símbolo original foi preservado em conceito e redesenhado em vetor: o tubo de ensaio é o laudo, o F em contraforma é o nome, e as bolhas viraram moléculas hexagonais. A versão “Clube” continua válida para o clube de membros; para a consultoria usa-se a assinatura abaixo.</p>
+    </div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><img src="assets/brand/logo-horizontal.svg" alt="Assinatura positiva"><small>Positiva, sobre Papel, Névoa ou branco. logo-horizontal.svg</small></div>
+    <div class="tile dark"><img src="assets/brand/logo-horizontal-negativo.svg" alt="Assinatura negativa"><small>Negativa, sobre Carvão. logo-horizontal-negativo.svg</small></div>
+    <div class="tile dark"><img src="assets/brand/logo-horizontal-destaque.svg" alt="Assinatura com símbolo em destaque"><small>Destaque, para capas e eventos. logo-horizontal-destaque.svg</small></div>
+    <div class="tile"><img src="assets/brand/simbolo.svg" alt="Símbolo"><small>Símbolo isolado: avatar, favicon, selo em vídeo. simbolo.svg</small></div>
+  </div>
+  <div class="cols" style="margin-top:36px">
+    <ul class="clean do"><li>Respiro mínimo igual à largura da borda do tubo em todos os lados.</li><li>Tamanho mínimo: 110 px de largura no digital, 30 mm no impresso.</li><li>Aplicar sempre em Carvão, Papel, Névoa ou branco.</li></ul>
+    <ul class="clean dont"><li>Distorcer, inclinar ou contornar o símbolo.</li><li>Aplicar sobre foto pontilhada sem uma área sólida por trás.</li><li>Recriar o texto da assinatura com outra fonte ou à mão.</li></ul>
+  </div>
+</div></section>
+
+<section class="nev" id="cores"><div class="wrap">
+  <div class="head">
+    <p class="label">04 · Cores</p>
+    <div>
+      <h2>Laboratório em tons de cinza</h2>
+      <p class="lede">Uma escala clínica de carvão a papel, com um único amarelo de reagente. O amarelo é raro de propósito: aparece no botão de ação, no contorno da lente, no risco sobre a frase do mercado e no dado que importa.</p>
+    </div>
+  </div>
+  <div class="sw">
+    <div style="background:#141414;color:#EDEDEB"><strong>Carvão</strong>#141414<br>Fundos escuros, texto principal</div>
+    <div style="background:#1F1F1F;color:#EDEDEB"><strong>Grafite</strong>#1F1F1F<br>Superfícies escuras</div>
+    <div style="background:#E4E4E1"><strong>Névoa</strong>#E4E4E1<br>Seções claras alternadas</div>
+    <div style="background:#F1F1EF"><strong>Papel</strong>#F1F1EF<br>Fundo claro, laudos</div>
+    <div style="background:#5C5C5C;color:#fff"><strong>Cinza</strong>#5C5C5C<br>Texto secundário no claro</div>
+    <div style="background:#A3A3A3"><strong>Cinza claro</strong>#A3A3A3<br>Texto secundário no escuro</div>
+    <div style="background:#C4C4C0"><strong>Linha</strong>#C4C4C0<br>Divisórias no claro</div>
+    <div style="background:#E8B10A"><strong>Reagente</strong>#E8B10A<br>Ação e destaque</div>
+  </div>
+  <div class="prop" aria-hidden="true"><i style="flex:46;background:#141414"></i><i style="flex:22;background:#E4E4E1"></i><i style="flex:26;background:#F1F1EF"></i><i style="flex:4;background:#5C5C5C"></i><i style="flex:2;background:#E8B10A"></i></div>
+  <div class="prop-legend"><span>Proporção de uso: escuro e claro em alternância</span><span>Reagente em até 2%</span></div>
+  <h3 style="margin-top:48px">Acessibilidade</h3>
+  <table>
+    <tr><th>Combinação</th><th>Contraste</th><th>WCAG 2.2</th></tr>
+    <tr><td>Carvão sobre Papel</td><td>16,3:1</td><td>AAA</td></tr>
+    <tr><td>Carvão sobre Névoa</td><td>14,5:1</td><td>AAA</td></tr>
+    <tr><td>Cinza sobre Papel / sobre Névoa</td><td>5,9:1 / 5,2:1</td><td>AA</td></tr>
+    <tr><td>Texto claro #EDEDEB sobre Carvão</td><td>15,7:1</td><td>AAA</td></tr>
+    <tr><td>Cinza claro sobre Carvão</td><td>7,3:1</td><td>AAA</td></tr>
+    <tr><td>Reagente sobre Carvão, e Carvão sobre Reagente (botões)</td><td>9,4:1</td><td>AAA</td></tr>
+    <tr><td>Frase riscada #6E6E6A sobre Névoa (só em títulos grandes)</td><td>4,0:1</td><td>AA texto grande</td></tr>
+  </table>
+  <p class="lede">Nunca usar Reagente como cor de texto sobre Papel, Névoa ou branco (1,7:1). Em fundo claro, o amarelo só aparece como fundo de botão, selo ou marca-texto, com texto em Carvão.</p>
+</div></section>
+
+<section id="tipografia"><div class="wrap">
+  <div class="head">
+    <p class="label">05 · Tipografia</p>
+    <div>
+      <h2>Uma família, muitas larguras</h2>
+      <p class="lede">A marca usa uma única família variável, Archivo, do peso 300 ao 800 e da largura 62% à 125%. A largura é expressiva: condensada para a voz do mercado, normal para a voz de Félix, expandida para o nome. Source Serif 4 itálico entra só nas citações. Ambas têm licença livre (OFL) e ficam hospedadas no próprio site.</p>
+    </div>
+  </div>
+  <div class="ts"><div class="meta">Título<br>Archivo 500, largura 100%<br>entrelinha 0,92 · espaçamento −0,04em</div><div class="t-display">Rótulo é promessa.</div></div>
+  <div class="ts"><div class="meta">Voz da promessa<br>Archivo 800, largura 62%<br>caixa alta · só para citar o mercado</div><div class="t-promise">Resultado garantido</div></div>
+  <div class="ts"><div class="meta">Índice interativo<br>Archivo 500, largura 100% → 125%<br>passe o mouse</div><div class="t-index">Estratégia competitiva</div></div>
+  <div class="ts"><div class="meta">Texto corrido<br>Archivo 400, 17 px, entrelinha 1,55</div><div class="t-body">Desde 2012, Félix coloca suplementos à prova em laboratórios independentes. Hoje leva essa régua para dentro das empresas: estratégia, produto, preço e regulação.</div></div>
+  <div class="ts"><div class="meta">Citação<br>Source Serif 4 itálico</div><div class="t-quote">“Quem participa do Auto Monitoramento está se comprometendo a jogar limpo.”</div></div>
+  <div class="ts"><div class="meta">Rótulo de seção<br>Archivo 400, 14 px, Cinza</div><div class="t-label">Consultoria · Laudos · Posições públicas</div></div>
+  <div class="axis" aria-hidden="true">
+    <span style="font-stretch:62%">F</span><span style="font-stretch:75%">F</span><span style="font-stretch:87%">F</span><span style="font-stretch:100%">F</span><span style="font-stretch:112%">F</span><span style="font-stretch:125%">F</span>
+    <span class="label" style="font-weight:400;font-size:.85rem;margin-left:12px">largura 62% a 125%</span>
+  </div>
+</div></section>
+
+<section class="esc" id="imagens"><div class="wrap">
+  <div class="head">
+    <p class="label">06 · Imagens</p>
+    <div>
+      <h2>Pontilhado de laboratório</h2>
+      <p class="lede">As fotos de Félix são convertidas em pontilhado de 1 bit, só Carvão e Papel, e exibidas com os pixels aparentes. O tratamento lembra impressão de laudo e de jornal antigo, dá unidade a fotos de origens e qualidades diferentes e deixa as imagens muito leves.</p>
+    </div>
+  </div>
+  <div class="imgs">
+    <figure><img class="px" src="assets/img/felix-pontilhado.png" width="298" height="483" alt="Retrato de Félix Bonfim em pontilhado"><figcaption>Retrato</figcaption></figure>
+    <figure><img class="px" src="assets/img/felix-estudio-pontilhado.png" width="344" height="368" alt="Félix Bonfim em estúdio, em pontilhado"><figcaption>Estúdio</figcaption></figure>
+    <figure><img class="px" src="assets/img/felix-anvisa-pontilhado.png" width="506" height="476" alt="Félix Bonfim na Anvisa, em pontilhado"><figcaption>Registro institucional</figcaption></figure>
+  </div>
+  <p class="pill-demo">Félix Bonfim <span class="pill"><img class="px" src="assets/img/felix-estudio-pontilhado.png" alt=""></span> manda suplementos <span class="pill tube"><svg viewBox="0 0 64 84" aria-hidden="true"><path fill="#141414" fill-rule="evenodd" d="M2 26H62V34H56V60A24 24 0 0 1 8 60V34H2ZM18 40H46V48H28V54H42V61H28V73H18Z"/></svg></span> para o laboratório.</p>
+  <p class="lede">Imagens também podem entrar no meio da frase, em cápsulas arredondadas, como em um rótulo de suplemento.</p>
+  <div class="cols" style="margin-top:40px">
+    <ul class="clean do"><li>Pontilhado em 2 cores, pixels aparentes (sem suavizar).</li><li>Fotos reais de Félix, em contexto de trabalho.</li><li>Laudos e embalagens reproduzidos como dado, nunca como enfeite.</li></ul>
+    <ul class="clean dont"><li>Fotos de banco de imagens, academia ou corpos “ideais”.</li><li>Filtros coloridos, degradês e efeitos de brilho.</li><li>Ícones genéricos de cápsula, haltere ou DNA.</li></ul>
+  </div>
+</div></section>
+
+<section class="esc" id="movimento" style="border-top:1px solid var(--linha-esc)"><div class="wrap">
+  <div class="head">
+    <p class="label">07 · Movimento e interação</p>
+    <div>
+      <h2>Todo movimento revela um dado</h2>
+      <p class="lede">A marca não anima para enfeitar. Cada movimento mostra algo que estava escondido, como um exame. Quem configurou o aparelho para reduzir animações vê tudo parado e completo.</p>
+    </div>
+  </div>
+  <div class="motion">
+    <div><div class="demo"><svg viewBox="0 0 40 40" width="48" height="48" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#E8B10A"/></svg></div><h3>Lente</h3><p>Revela o laudo sob o rótulo. Segue o mouse; parada, flutua devagar. Botão para ver o laudo inteiro.</p></div>
+    <div><div class="demo"><span class="inkline">Os laudos dele</span></div><h3>Tinta</h3><p>Textos grandes escurecem linha a linha conforme a pessoa rola, como uma leitura acompanhada.</p></div>
+    <div><div class="demo"><svg class="chroma-mini" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62 L40 61 Q55 20 70 61 L110 61 Q125 6 140 61 L180 61 Q195 30 210 61 L250 61 Q262 14 274 61 L300 62"/></svg></div><h3>Cromatograma</h3><p>A trajetória é desenhada como um gráfico de laboratório; cada pico é um marco. A linha se traça enquanto a página rola.</p></div>
+    <div><div class="demo"><span class="strike">Está no rótulo</span></div><h3>Risco</h3><p>A frase do mercado recebe um risco em Reagente ao entrar na tela, antes da resposta de Félix.</p></div>
+    <div><div class="demo"><span style="font-weight:500;font-size:1.7rem;font-stretch:125%;letter-spacing:-.02em">Produto</span></div><h3>Largura</h3><p>No índice da consultoria, o título se alarga ao ser escolhido. A tipografia é a própria interação.</p></div>
+  </div>
+  <p class="lede">Ritmo: entre 0,5 e 1,2 segundo, curva de saída suave (cubic-bezier .2, .7, .1, 1). Uma única entrada orquestrada por página; nada pisca, nada fica em loop chamando atenção.</p>
+</div></section>
+
+<section id="composicao"><div class="wrap">
+  <div class="head">
+    <p class="label">08 · Composição</p>
+    <div>
+      <h2>Assimetria de relatório</h2>
+      <p class="lede">Grade de 10 colunas dividida em 3 + 7: o rótulo da seção à esquerda, o conteúdo à direita, como num laudo. Seções alternam Carvão, Névoa e Papel para marcar o ritmo de leitura, sem cartões nem sombras.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div><h3>Fios finos</h3><p>Linhas de 1 px separam itens, como numa tabela de resultados. Nada de caixas com borda arredondada.</p></div>
+    <div><h3>Escala dramática</h3><p>Títulos muito grandes ao lado de textos de apoio pequenos. O contraste de tamanho substitui ícones.</p></div>
+    <div><h3>Números em destaque</h3><p>Sempre que houver um dado, ele é o maior elemento da composição, com unidade e método ao lado.</p></div>
+    <div><h3>Nome como assinatura</h3><p>“FELIX BONFIM” gigante, expandido e cortado na borda, fecha páginas, capas e apresentações.</p></div>
+  </div>
+</div></section>
+
+<section class="nev" id="verbal"><div class="wrap">
+  <div class="head">
+    <p class="label">09 · Identidade verbal</p>
+    <div>
+      <h2>Quem tem o laudo na mão</h2>
+      <p class="lede">Frases curtas, números concretos, nenhum floreio. A caixa alta pertence à voz do mercado; Félix escreve em caixa baixa.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div><h3>Tom de voz</h3><ul class="clean do"><li>Direto: diz o que é, sem rodeio.</li><li>Concreto: número, laudo, método, fonte e data.</li><li>Firme sem ser agressivo: critica práticas, não pessoas.</li><li>Didático: explica o mercado para quem não é do mercado.</li></ul></div>
+    <div><h3>Evitar</h3><ul class="clean dont"><li>Promessa de resultado estético ou de desempenho.</li><li>Jargão vazio: “revolucionário”, “o melhor do Brasil”.</li><li>Acusação sem laudo ou documento que sustente.</li><li>Emojis, e caixa alta fora da voz da promessa.</li></ul></div>
+  </div>
+  <h3 style="margin-top:48px">Como dizer</h3>
+  <table>
+    <tr><th>Em vez de</th><th>Diga</th></tr>
+    <tr><td>Somos líderes em qualidade e excelência.</td><td>Desde 2012 publicamos laudos independentes. Os resultados estão abertos.</td></tr>
+    <tr><td>Consultoria completa e personalizada para o seu negócio.</td><td>Abrimos a conta do seu produto, da matéria-prima à prateleira.</td></tr>
+    <tr><td>Clique aqui e saiba mais!</td><td>Agendar uma conversa · Acessar laudos</td></tr>
+    <tr><td>Esse produto é uma fraude.</td><td>O laudo mediu 14,2 g de proteína por dose. O rótulo declara 24 g.</td></tr>
+  </table>
+  <h3 style="margin-top:48px">Assinaturas de apoio</h3>
+  <ul class="clean"><li>Quem joga limpo não tem medo de laudo.</li><li>O mercado como ele funciona de verdade.</li><li>Do custo da matéria-prima à margem na prateleira.</li><li>Os laudos estão abertos.</li></ul>
+</div></section>
+
+<section class="esc" id="experiencia"><div class="wrap">
+  <div class="head">
+    <p class="label">10 · Experiência de marca</p>
+    <div>
+      <h2>Aqui há prova, não propaganda</h2>
+      <p class="lede">Todo ponto de contato deve deixar a mesma sensação. E todo caminho leva ao laudo.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div><h3>Site</h3><p>Abre com a lente sobre um rótulo fictício. Contato em um passo pelo WhatsApp, sem cadastro.</p></div>
+    <div><h3>Acesso aos laudos</h3><p>Sempre com o texto “Acessar laudos”, levando a clubefelixbonfim.com.br/entrar, em nova aba. Fica visível no topo de todas as páginas, em seção própria e no rodapé.</p></div>
+    <div><h3>YouTube e lives</h3><p>Capa em Carvão: a promessa condensada em cima, o número do laudo em destaque, a lente em Reagente. Fonte do dado sempre na tela.</p></div>
+    <div><h3>Instagram</h3><p>Carrosséis “rótulo × laudo”: primeiro cartão na voz da promessa, o seguinte com o laudo em Papel. Fotos em pontilhado.</p></div>
+    <div><h3>Apresentações e proposta</h3><p>Mesma grade 3 + 7, mesma tipografia. Escopo, prazo e entregas em tabela, sem adjetivos.</p></div>
+  </div>
+  <div class="cta-demo" style="margin-top:32px" aria-hidden="true">
+    <span class="btn ghost"><span class="dot"></span>Acessar laudos</span>
+    <span class="btn">Agendar uma conversa</span>
+  </div>
+  <p class="lede">Botões: pílula de 44 a 48 px de altura. Ação principal em Reagente; acesso aos laudos em contorno, com o ponto que lembra o indicador de um aparelho de medição.</p>
+</div></section>
+
+</main>
+</body>
+</html>
