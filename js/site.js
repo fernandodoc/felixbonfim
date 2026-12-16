@@ -100,7 +100,7 @@
 
   /* Formulário: WhatsApp ou e-mail */
   var f = document.getElementById("form-contato"), msg = f.querySelector(".form-msg");
-  var obrigatorios = [["nome","nome"],["sobrenome","sobrenome"],["perfil","você é"],["telefone","WhatsApp"],["mensagem","mensagem"]];
+  var obrigatorios = [["nome","nome"],["sobrenome","sobrenome"],["perfil","você é"],["telefone","WhatsApp"],["empresa","empresa"],["mensagem","mensagem"]];
   function marcar(campo, erro){ if(erro){ campo.setAttribute("aria-invalid", "true"); } else { campo.removeAttribute("aria-invalid"); } }
   f.addEventListener("input", function(ev){ marcar(ev.target, false); });
   f.addEventListener("submit", function(ev){
@@ -115,7 +115,7 @@
     var digitos = v("telefone").replace(/\D/g, "").length;
     if(digitos < 10 || digitos > 15){ marcar(f.telefone, true); msg.textContent = "Confira o WhatsApp: digite o número com DDD."; f.telefone.focus(); return; }
     var perfil = v("perfil");
-    var corpo = "Olá, Felix. Meu nome é " + v("nome") + " " + v("sobrenome") + (v("empresa") ? ", da " + v("empresa") : "") + " (" + perfil + ").\n\n" + v("mensagem") + "\n\nWhatsApp: " + v("telefone");
+    var corpo = "Olá, Felix. Meu nome é " + v("nome") + " " + v("sobrenome") + ", da " + v("empresa") + " (" + perfil + ").\n\n" + v("mensagem") + "\n\nWhatsApp: " + v("telefone");
     if(f.dataset.whatsapp){ window.open("https://wa.me/" + f.dataset.whatsapp + "?text=" + encodeURIComponent(corpo), "_blank", "noopener"); }
     else { location.href = "mailto:" + f.dataset.email + "?subject=" + encodeURIComponent("Contato pelo site: " + perfil) + "&body=" + encodeURIComponent(corpo); }
     msg.textContent = "Mensagem pronta. Confirme o envio no aplicativo que abriu.";
