@@ -330,6 +330,7 @@ textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--reagente);box-shadow:0 1px 0 var(--reagente)}
 .form-foot{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
 .form-foot p{font-size:.85rem;color:var(--cinza-esc);max-width:26em}
+.field [aria-invalid="true"]{border-bottom-color:var(--reagente);box-shadow:0 1px 0 var(--reagente)}
 .form-msg{color:var(--reagente);min-height:1.4em;font-size:.95rem}
 .foot{border-top:1px solid var(--linha-esc);margin-top:clamp(88px,10vw,140px);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.88rem;color:var(--cinza-esc)}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap}
@@ -610,14 +611,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--r
       <p>Conte o que você fabrica, importa ou vende e qual decisão está em jogo. Felix retornará para combinar uma primeira conversa de diagnóstico.</p>
     </div>
     <form id="form-contato" data-whatsapp="5516981180180" data-email="contato@felixbonfim.com.br" novalidate>
-      <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
-      <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+      <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="given-name" required></div>
+      <div class="field"><label for="f-sobrenome">Sobrenome</label><input id="f-sobrenome" name="sobrenome" autocomplete="family-name" required></div>
       <div class="field"><label for="f-perfil">Você é</label>
         <select id="f-perfil" name="perfil" required>
           <option value="">Selecione</option><option>Varejo ou atacado</option><option>Fornecedor</option><option>Importador</option><option>Lojista</option><option>Marca ou indústria</option><option>Imprensa ou palestra</option><option>Outro</option>
         </select>
       </div>
-      <div class="field"><label for="f-tel">WhatsApp</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(16) 90000-0000"></div>
+      <div class="field"><label for="f-tel">WhatsApp</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(16) 90000-0000" required></div>
+      <div class="field full"><label for="f-empresa">Empresa (opcional)</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
       <div class="field full"><label for="f-msg">Como Felix pode ajudar?</label><textarea id="f-msg" name="mensagem" required></textarea></div>
       <p class="form-msg" role="status" aria-live="polite"></p>
       <div class="form-foot"><button class="btn" type="submit">Enviar mensagem</button><p>Seus dados são usados apenas para responder a este contato.</p></div>

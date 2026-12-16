@@ -100,11 +100,22 @@
 
   /* Formulário: WhatsApp ou e-mail */
   var f = document.getElementById("form-contato"), msg = f.querySelector(".form-msg");
+  var obrigatorios = [["nome","nome"],["sobrenome","sobrenome"],["perfil","você é"],["telefone","WhatsApp"],["mensagem","mensagem"]];
+  function marcar(campo, erro){ if(erro){ campo.setAttribute("aria-invalid", "true"); } else { campo.removeAttribute("aria-invalid"); } }
+  f.addEventListener("input", function(ev){ marcar(ev.target, false); });
   f.addEventListener("submit", function(ev){
     ev.preventDefault();
-    var d = new FormData(f), nome = (d.get("nome") || "").trim(), perfil = d.get("perfil"), texto = (d.get("mensagem") || "").trim();
-    if(!nome || !perfil || !texto){ msg.textContent = "Preencha nome, perfil e mensagem para enviar."; (!nome ? f.nome : !perfil ? f.perfil : f.mensagem).focus(); return; }
-    var corpo = "Olá, Felix. Meu nome é " + nome + (d.get("empresa") ? ", da " + d.get("empresa") : "") + " (" + perfil + ").\n\n" + texto + (d.get("telefone") ? "\n\nWhatsApp: " + d.get("telefone") : "");
+    var d = new FormData(f), v = function(n){ return (d.get(n) || "").trim(); };
+    var faltam = obrigatorios.filter(function(o){ var vazio = !v(o[0]); marcar(f.elements[o[0]], vazio); return vazio; });
+    if(faltam.length){
+      var nomes = faltam.map(function(o){ return o[1]; }), ultimo = nomes.pop();
+      msg.textContent = "Falta preencher: " + (nomes.length ? nomes.join(", ") + " e " : "") + ultimo + ".";
+      f.elements[faltam[0][0]].focus(); return;
+    }
+    var digitos = v("telefone").replace(/\D/g, "").length;
+    if(digitos < 10 || digitos > 15){ marcar(f.telefone, true); msg.textContent = "Confira o WhatsApp: digite o número com DDD."; f.telefone.focus(); return; }
+    var perfil = v("perfil");
+    var corpo = "Olá, Felix. Meu nome é " + v("nome") + " " + v("sobrenome") + (v("empresa") ? ", da " + v("empresa") : "") + " (" + perfil + ").\n\n" + v("mensagem") + "\n\nWhatsApp: " + v("telefone");
     if(f.dataset.whatsapp){ window.open("https://wa.me/" + f.dataset.whatsapp + "?text=" + encodeURIComponent(corpo), "_blank", "noopener"); }
     else { location.href = "mailto:" + f.dataset.email + "?subject=" + encodeURIComponent("Contato pelo site: " + perfil) + "&body=" + encodeURIComponent(corpo); }
     msg.textContent = "Mensagem pronta. Confirme o envio no aplicativo que abriu.";
